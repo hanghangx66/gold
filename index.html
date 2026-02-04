@@ -26,7 +26,7 @@
         /* 漂浮動畫 */
         @keyframes float {
             0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-15px); }
+            50% { transform: translateY(-10px); }
         }
         .animate-float { animation: float 6s ease-in-out infinite; }
         .animate-float-delay-1 { animation: float 6s ease-in-out infinite; animation-delay: 1s; }
@@ -55,8 +55,9 @@
         <div class="absolute bottom-[10%] right-[-5%] w-[600px] h-[600px] bg-[#00FF88] opacity-[0.02] blur-[150px] rounded-full"></div>
     </div>
 
-    <!-- 導航欄 (Navigation) -->
-    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-6 bg-transparent">
+    <!-- 導航欄 (這裡就是頁首！) -->
+    <!-- [修正] 加上 bg-black/50 確保在任何背景下都看得到，md:flex 讓平板也能看到選單 -->
+    <nav id="navbar" class="fixed top-0 left-0 w-full z-50 transition-all duration-300 py-4 bg-black/50 backdrop-blur-md border-b border-white/10">
         <div class="max-w-[1400px] mx-auto px-6 flex justify-between items-center">
             <!-- Logo -->
             <div class="flex items-center gap-4 shrink-0">
@@ -69,8 +70,8 @@
                 </div>
             </div>
 
-            <!-- 電腦版選單 -->
-            <div class="hidden xl:flex items-center gap-6 text-sm font-medium text-gray-400">
+            <!-- 電腦版選單 (改為 md:flex，讓平板以上都顯示) -->
+            <div class="hidden lg:flex items-center gap-6 text-sm font-medium text-gray-400">
                 <a href="#comparison" class="hover:text-[#D4AF37] transition-colors">系統優勢</a>
                 <a href="#problem" class="hover:text-[#D4AF37] transition-colors">市場痛點</a>
                 <a href="#whynow" class="hover:text-[#D4AF37] transition-colors">趨勢解密</a>
@@ -80,19 +81,19 @@
                 <a href="#faq" class="hover:text-[#D4AF37] transition-colors">常見問題</a>
             </div>
 
-            <!-- CTA 按鈕 -->
-            <button class="hidden md:block px-6 py-2 bg-gradient-to-r from-[#D4AF37] to-[#B59020] text-black font-bold text-sm rounded hover:shadow-[0_0_20px_rgba(212,175,55,0.4)] transition-all shrink-0">
+            <!-- CTA 按鈕 (電腦版) -->
+            <a href="#https://buy.stripe.com/28E6oHcpD1pnggb1X967S0i" target="_blank" class="hidden lg:block px-6 py-2 bg-gradient-to-r from-[#D4AF37] to-[#B59020] text-black font-bold text-sm rounded hover:shadow-[0_0_20px_rgba(212,175,55,0.4)] transition-all shrink-0">
                 立即加入
-            </button>
+            </a>
             
             <!-- 手機版選單按鈕 -->
-            <button id="mobile-menu-btn" class="xl:hidden text-white">
+            <button id="mobile-menu-btn" class="lg:hidden text-white">
                 <i data-lucide="menu"></i>
             </button>
         </div>
 
         <!-- 手機版展開選單 -->
-        <div id="mobile-menu" class="hidden xl:hidden absolute top-full left-0 w-full bg-[#0a0a0a] border-b border-white/10 p-6 flex flex-col gap-4 shadow-2xl z-50 h-[90vh] overflow-y-auto">
+        <div id="mobile-menu" class="hidden lg:hidden absolute top-full left-0 w-full bg-[#0a0a0a] border-b border-white/10 p-6 flex flex-col gap-4 shadow-2xl z-50 h-[90vh] overflow-y-auto">
              <a href="#comparison" class="mobile-link text-gray-300 py-2 border-b border-white/5">系統優勢</a>
              <a href="#problem" class="mobile-link text-gray-300 py-2 border-b border-white/5">市場痛點</a>
              <a href="#whynow" class="mobile-link text-gray-300 py-2 border-b border-white/5">趨勢解密</a>
@@ -100,7 +101,8 @@
              <a href="#curriculum" class="mobile-link text-gray-300 py-2 border-b border-white/5">課程大綱</a>
              <a href="#team" class="mobile-link text-gray-300 py-2 border-b border-white/5">分析團隊</a>
              <a href="#faq" class="mobile-link text-gray-300 py-2 border-b border-white/5">常見問題</a>
-             <button class="w-full py-4 bg-[#D4AF37] text-black font-bold rounded mt-4">立即加入</button>
+             <!-- CTA 按鈕 (手機版) -->
+             <a href="#https://buy.stripe.com/28E6oHcpD1pnggb1X967S0i" target="_blank" class="block w-full text-center py-4 bg-[#D4AF37] text-black font-bold rounded mt-4">立即加入</a>
         </div>
     </nav>
 
@@ -120,50 +122,41 @@
                     這是一套讓你終身受用的貴金屬決策工具。在 2026 通膨巨浪來襲前，鎖定你的財富增值位階。
                 </p>
                 <div class="flex flex-col sm:flex-row gap-4 pt-4">
-                    <button class="px-8 py-4 bg-white text-black font-bold text-lg rounded hover:bg-gray-100 transition-all flex items-center justify-center gap-2 group shadow-[0_0_20px_rgba(255,255,255,0.1)]">
+                    <!-- CTA 按鈕 (首屏) -->
+                    <a href="#在此貼上Stripe連結" target="_blank" class="px-8 py-4 bg-white text-black font-bold text-lg rounded hover:bg-gray-100 transition-all flex items-center justify-center gap-2 group shadow-[0_0_20px_rgba(255,255,255,0.1)]">
                         啟動獲利系統
                         <i data-lucide="arrow-right" class="w-5 h-5 group-hover:translate-x-1 transition-transform"></i>
-                    </button>
-                    <button class="px-8 py-4 border border-white/20 text-white font-medium text-lg rounded hover:bg-white/5 transition-all backdrop-blur-sm flex items-center gap-2">
+                    </a>
+                    
+                    <!-- [修改 1] 觀看實戰演示按鈕 -> 現在可以貼連結了 -->
+                    <a href="https://youtu.be/Rk9Nr-3ieAE" target="_blank" class="px-8 py-4 border border-white/20 text-white font-medium text-lg rounded hover:bg-white/5 transition-all backdrop-blur-sm flex items-center justify-center gap-2">
                         <i data-lucide="play-circle" class="w-5 h-5"></i>
                         觀看實戰演示
-                    </button>
+                    </a>
                 </div>
             </div>
 
-            <!-- 影片播放器外框 -->
+            <!-- [修改 2] 右側視覺區：換成真正的 YouTube 播放器 -->
             <div class="relative group">
                 <div class="absolute inset-0 bg-gradient-to-tr from-[#D4AF37]/20 to-[#00FF88]/20 rounded-2xl blur-2xl opacity-50 group-hover:opacity-70 transition-opacity duration-700"></div>
                 
-                <div class="relative aspect-video bg-[#000] border border-white/10 rounded-2xl shadow-2xl overflow-hidden group/video">
-                    <!-- 模擬 UI -->
-                    <div class="absolute top-4 left-4 right-4 flex justify-between items-center z-20 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                        <div class="px-2 py-1 bg-black/60 backdrop-blur rounded text-[10px] text-[#00FF88] font-mono border border-[#00FF88]/30">LIVE FEED</div>
-                        <button id="video-mute-btn" class="w-8 h-8 flex items-center justify-center bg-black/60 backdrop-blur rounded-full text-white hover:bg-[#D4AF37] hover:text-black transition-colors">
-                            <i data-lucide="volume-x" id="mute-icon" class="w-4 h-4"></i>
-                        </button>
-                    </div>
-
-                    <!-- 影片佔位符 -->
-                    <div class="absolute inset-0 flex items-center justify-center bg-[#0F0F0F]">
-                        <div class="text-center">
-                            <div class="w-20 h-20 mx-auto bg-[#D4AF37]/10 rounded-full flex items-center justify-center mb-4 border border-[#D4AF37]/30 group-hover:scale-110 transition-transform cursor-pointer">
-                                <i data-lucide="play-circle" class="w-10 h-10 text-[#D4AF37]"></i>
-                            </div>
-                            <div class="text-sm font-mono text-gray-500">
-                                VIDEO_ID: INTRO_V2.mp4<br/>
-                                <span class="text-[#00FF88]">AUTO-PLAY ENABLED</span>
-                            </div>
-                        </div>
-                        <div class="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:40px_40px] pointer-events-none"></div>
-                    </div>
-
-                    <div class="absolute bottom-0 left-0 w-full h-1 bg-white/10">
-                        <div class="h-full bg-[#D4AF37] w-1/3 relative">
-                            <div class="absolute right-0 top-1/2 -translate-y-1/2 w-2 h-2 bg-white rounded-full shadow-lg"></div>
-                        </div>
-                    </div>
+                <div class="relative aspect-video bg-[#000] border border-white/10 rounded-2xl shadow-2xl overflow-hidden">
+                    <!-- YouTube Iframe -->
+                    <!-- 請把 src 後面的網址換成您想要在首頁直接播放的影片 -->
+                    <!-- 注意：YouTube 網址格式必須是 https://www.youtube.com/embed/影片ID -->
+                    <iframe 
+                        width="100%" 
+                        height="100%" 
+                        src="https://youtu.be/Rk9Nr-3ieAE" 
+                        title="YouTube video player" 
+                        frameborder="0" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                        referrerpolicy="strict-origin-when-cross-origin" 
+                        allowfullscreen
+                        class="absolute inset-0 w-full h-full"
+                    ></iframe>
                 </div>
+                <!-- 底部裝飾線 -->
                 <div class="absolute -bottom-5 -right-5 -z-10 w-full h-full border border-dashed border-white/5 rounded-2xl"></div>
             </div>
         </div>
@@ -602,7 +595,7 @@
         </div>
       </section>
 
-      <!-- 終身版本更新承諾 -->
+      <!-- [修改 3] 終身版本更新承諾 (改回程式碼版，不用圖片，保證秀得出來) -->
       <section class="py-16 bg-[#050505]">
           <div class="max-w-3xl mx-auto px-6">
               <div class="border border-[#D4AF37] bg-[#D4AF37]/5 rounded-xl p-8 flex flex-col md:flex-row items-center gap-6 text-center md:text-left">
@@ -717,10 +710,10 @@
                     </div>
                 </div>
 
-                <!-- CTA -->
-                <button class="w-full md:w-auto px-12 py-5 bg-gradient-to-r from-[#D4AF37] to-[#B59020] text-black font-bold text-xl rounded-lg hover:shadow-[0_0_30px_rgba(212,175,55,0.5)] hover:scale-105 transition-all transform">
+                <!-- CTA 按鈕 (底部購買區) -->
+                <a href="#https://buy.stripe.com/28E6oHcpD1pnggb1X967S0i" target="_blank" class="block w-full md:inline-block md:w-auto px-12 py-5 bg-gradient-to-r from-[#D4AF37] to-[#B59020] text-black font-bold text-xl rounded-lg hover:shadow-[0_0_30px_rgba(212,175,55,0.5)] hover:scale-105 transition-all transform text-center">
                     取得系統訪問權限｜限時優惠
-                </button>
+                </a>
                 <p class="mt-4 text-sm text-gray-500">
                     🔒 30天滿意保證 · SSL 加密支付
                 </p>
@@ -761,11 +754,11 @@
         const navbar = document.getElementById('navbar');
         window.addEventListener('scroll', () => {
             if (window.scrollY > 50) {
-                navbar.classList.add('bg-[#050505]/95', 'backdrop-blur-md', 'border-b', 'border-white/5', 'py-3');
-                navbar.classList.remove('py-6', 'bg-transparent');
+                // navbar.classList.add('bg-[#050505]/95', 'backdrop-blur-md', 'border-b', 'border-white/5', 'py-3');
+                // navbar.classList.remove('py-6', 'bg-transparent');
             } else {
-                navbar.classList.remove('bg-[#050505]/95', 'backdrop-blur-md', 'border-b', 'border-white/5', 'py-3');
-                navbar.classList.add('py-6', 'bg-transparent');
+                // navbar.classList.remove('bg-[#050505]/95', 'backdrop-blur-md', 'border-b', 'border-white/5', 'py-3');
+                // navbar.classList.add('py-6', 'bg-transparent');
             }
         });
 
