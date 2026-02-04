@@ -1,0 +1,806 @@
+import React, { useState, useEffect } from 'react';
+import { 
+  TrendingUp, 
+  Activity, 
+  Clock, 
+  Database, 
+  Compass, 
+  Cpu, 
+  CheckSquare, 
+  PlayCircle, 
+  FileText, 
+  ShieldCheck, 
+  ArrowRight,
+  Menu,
+  X,
+  User,
+  Plus,
+  Minus,
+  Volume2,
+  VolumeX,
+  XCircle,
+  CheckCircle2,
+  Target,
+  BarChart3,
+  AlertTriangle,
+  History,
+  Quote,
+  Award,
+  Users,
+  Youtube,
+  Mic,
+  Coins
+} from 'lucide-react';
+
+const LandingPage = () => {
+  const [scrolled, setScrolled] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isVideoMuted, setIsVideoMuted] = useState(true);
+  
+  // FAQ State
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
+
+  const toggleFaq = (index: number) => {
+    setOpenFaq(openFaq === index ? null : index);
+  };
+
+  // Handle scroll effect for navbar
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 50);
+    };
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  return (
+    <div className="min-h-screen bg-[#050505] text-gray-200 font-sans selection:bg-[#D4AF37] selection:text-black overflow-x-hidden">
+      {/* Custom Styles for Floating Animation */}
+      <style jsx>{`
+        @keyframes float {
+          0%, 100% { transform: translateY(0px); }
+          50% { transform: translateY(-15px); }
+        }
+        .animate-float {
+          animation: float 6s ease-in-out infinite;
+        }
+        .animate-float-delay-1 {
+          animation: float 6s ease-in-out infinite;
+          animation-delay: 1s;
+        }
+        .animate-float-delay-2 {
+          animation: float 6s ease-in-out infinite;
+          animation-delay: 2s;
+        }
+        /* Hide scrollbar for nav */
+        .no-scrollbar::-webkit-scrollbar {
+          display: none;
+        }
+        .no-scrollbar {
+          -ms-overflow-style: none;
+          scrollbar-width: none;
+        }
+      `}</style>
+
+      {/* Background Ambient Glows */}
+      <div className="fixed top-0 left-0 w-full h-full overflow-hidden pointer-events-none z-0">
+        <div className="absolute top-[-10%] left-[-10%] w-[500px] h-[500px] bg-[#D4AF37] opacity-[0.03] blur-[120px] rounded-full"></div>
+        <div className="absolute bottom-[10%] right-[-5%] w-[600px] h-[600px] bg-[#00FF88] opacity-[0.02] blur-[150px] rounded-full"></div>
+      </div>
+
+      {/* Navigation */}
+      <nav className={`fixed w-full z-50 transition-all duration-300 ${scrolled ? 'bg-[#050505]/95 backdrop-blur-md border-b border-white/5 py-3' : 'bg-transparent py-6'}`}>
+        <div className="max-w-[1400px] mx-auto px-6 flex justify-between items-center">
+          <div className="flex items-center gap-4 shrink-0">
+            <div className="text-2xl font-bold tracking-tighter text-white">
+              GOLD<span className="text-[#D4AF37]">2026</span>
+            </div>
+            {/* Avatar Placeholder - User Profile */}
+            <div className="w-9 h-9 rounded-full bg-[#111] border border-[#D4AF37]/30 flex items-center justify-center overflow-hidden hover:border-[#D4AF37] transition-all cursor-pointer group shadow-[0_0_15px_rgba(212,175,55,0.1)]">
+               <User className="w-4 h-4 text-gray-400 group-hover:text-[#D4AF37] transition-colors" />
+            </div>
+          </div>
+
+          {/* Desktop Navigation - Expanded */}
+          <div className="hidden xl:flex items-center gap-6 text-sm font-medium text-gray-400">
+            <a href="#comparison" className="hover:text-[#D4AF37] transition-colors">系統優勢</a>
+            <a href="#problem" className="hover:text-[#D4AF37] transition-colors">市場痛點</a>
+            <a href="#whynow" className="hover:text-[#D4AF37] transition-colors">趨勢解密</a>
+            <a href="#solution" className="hover:text-[#D4AF37] transition-colors">獲利系統</a>
+            <a href="#curriculum" className="hover:text-[#D4AF37] transition-colors">課程大綱</a>
+            <a href="#team" className="hover:text-[#D4AF37] transition-colors">分析團隊</a>
+            <a href="#faq" className="hover:text-[#D4AF37] transition-colors">常見問題</a>
+          </div>
+
+          {/* CTA Button */}
+          <button className="hidden md:block px-6 py-2 bg-gradient-to-r from-[#D4AF37] to-[#B59020] text-black font-bold text-sm rounded hover:shadow-[0_0_20px_rgba(212,175,55,0.4)] transition-all shrink-0">
+            立即加入
+          </button>
+          
+          {/* Mobile Menu Toggle */}
+          <button className="xl:hidden text-white" onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}>
+            {isMobileMenuOpen ? <X /> : <Menu />}
+          </button>
+        </div>
+
+        {/* Mobile Menu */}
+        {isMobileMenuOpen && (
+          <div className="xl:hidden absolute top-full left-0 w-full bg-[#0a0a0a] border-b border-white/10 p-6 flex flex-col gap-4 shadow-2xl z-50 h-[90vh] overflow-y-auto">
+             <a href="#comparison" onClick={() => setIsMobileMenuOpen(false)} className="text-gray-300 py-2 border-b border-white/5">系統優勢</a>
+             <a href="#problem" onClick={() => setIsMobileMenuOpen(false)} className="text-gray-300 py-2 border-b border-white/5">市場痛點</a>
+             <a href="#whynow" onClick={() => setIsMobileMenuOpen(false)} className="text-gray-300 py-2 border-b border-white/5">趨勢解密</a>
+             <a href="#solution" onClick={() => setIsMobileMenuOpen(false)} className="text-gray-300 py-2 border-b border-white/5">獲利系統</a>
+             <a href="#curriculum" onClick={() => setIsMobileMenuOpen(false)} className="text-gray-300 py-2 border-b border-white/5">課程大綱</a>
+             <a href="#team" onClick={() => setIsMobileMenuOpen(false)} className="text-gray-300 py-2 border-b border-white/5">分析團隊</a>
+             <a href="#faq" onClick={() => setIsMobileMenuOpen(false)} className="text-gray-300 py-2 border-b border-white/5">常見問題</a>
+             <button className="w-full py-4 bg-[#D4AF37] text-black font-bold rounded mt-4">立即加入</button>
+          </div>
+        )}
+      </nav>
+
+      {/* Hero Section */}
+      <section className="relative pt-32 pb-20 md:pt-48 md:pb-32 px-6 z-10">
+        <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+          <div className="space-y-8">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#00FF88]/30 bg-[#00FF88]/5 text-[#00FF88] text-xs font-bold tracking-widest uppercase mb-4 shadow-[0_0_10px_rgba(0,255,136,0.1)]">
+              <span className="w-2 h-2 rounded-full bg-[#00FF88] animate-pulse"></span>
+              System V2.0 Available
+            </div>
+            <h1 className="text-5xl md:text-7xl font-bold leading-[1.1] text-white tracking-tight">
+              別再憑運氣<br/>
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#D4AF37] via-[#F3E5AB] to-[#D4AF37]">賭黃金</span>
+            </h1>
+            <p className="text-xl text-gray-400 max-w-lg leading-relaxed border-l-2 border-[#D4AF37] pl-6">
+              這是一套讓你終身受用的貴金屬決策工具。在 2026 通膨巨浪來襲前，鎖定你的財富增值位階。
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4 pt-4">
+              <button className="px-8 py-4 bg-white text-black font-bold text-lg rounded hover:bg-gray-100 transition-all flex items-center justify-center gap-2 group shadow-[0_0_20px_rgba(255,255,255,0.1)]">
+                啟動獲利系統
+                <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+              </button>
+              <button className="px-8 py-4 border border-white/20 text-white font-medium text-lg rounded hover:bg-white/5 transition-all backdrop-blur-sm flex items-center gap-2">
+                <PlayCircle className="w-5 h-5" />
+                觀看實戰演示
+              </button>
+            </div>
+          </div>
+
+          {/* Hero Visual - Video Placeholder */}
+          <div className="relative group">
+            <div className="absolute inset-0 bg-gradient-to-tr from-[#D4AF37]/20 to-[#00FF88]/20 rounded-2xl blur-2xl opacity-50 group-hover:opacity-70 transition-opacity duration-700"></div>
+            
+            {/* The Video Container */}
+            <div className="relative aspect-video bg-[#000] border border-white/10 rounded-2xl shadow-2xl overflow-hidden group/video">
+              
+              {/* Fake UI Overlay */}
+              <div className="absolute top-4 left-4 right-4 flex justify-between items-center z-20 opacity-0 group-hover/video:opacity-100 transition-opacity duration-300">
+                <div className="px-2 py-1 bg-black/60 backdrop-blur rounded text-[10px] text-[#00FF88] font-mono border border-[#00FF88]/30">LIVE FEED</div>
+                <button 
+                  onClick={() => setIsVideoMuted(!isVideoMuted)}
+                  className="w-8 h-8 flex items-center justify-center bg-black/60 backdrop-blur rounded-full text-white hover:bg-[#D4AF37] hover:text-black transition-colors"
+                >
+                  {isVideoMuted ? <VolumeX size={14} /> : <Volume2 size={14} />}
+                </button>
+              </div>
+
+              {/* Video Placeholder Area */}
+              <div className="absolute inset-0 flex items-center justify-center bg-[#0F0F0F]">
+                 <div className="text-center">
+                    <div className="w-20 h-20 mx-auto bg-[#D4AF37]/10 rounded-full flex items-center justify-center mb-4 border border-[#D4AF37]/30 group-hover/video:scale-110 transition-transform cursor-pointer">
+                        <PlayCircle className="w-10 h-10 text-[#D4AF37]" />
+                    </div>
+                    <div className="text-sm font-mono text-gray-500">
+                        VIDEO_ID: INTRO_V2.mp4<br/>
+                        <span className="text-[#00FF88]">AUTO-PLAY ENABLED</span>
+                    </div>
+                 </div>
+                 <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:40px_40px] pointer-events-none"></div>
+              </div>
+
+              <div className="absolute bottom-0 left-0 w-full h-1 bg-white/10">
+                <div className="h-full bg-[#D4AF37] w-1/3 relative">
+                    <div className="absolute right-0 top-1/2 -translate-y-1/2 w-2 h-2 bg-white rounded-full shadow-lg"></div>
+                </div>
+              </div>
+            </div>
+            
+            <div className="absolute -bottom-5 -right-5 -z-10 w-full h-full border border-dashed border-white/5 rounded-2xl"></div>
+          </div>
+        </div>
+      </section>
+
+      {/* Comparison Logic */}
+      <section id="comparison" className="py-24 bg-[#050505]">
+        <div className="max-w-6xl mx-auto px-6">
+            <div className="text-center mb-16">
+                <div className="inline-block px-4 py-1 rounded-full border border-white/10 text-gray-400 text-sm mb-4">SYSTEM LOGIC</div>
+                <h2 className="text-3xl md:text-5xl font-bold text-white mb-6">不賭博，只做<span className="text-[#D4AF37]">高勝率博弈</span></h2>
+                <p className="text-gray-400 max-w-2xl mx-auto">
+                    我們不需要預測每一波行情，我們只需要在「勝率天平」向我們傾斜時下注。這就是專業交易與賭博的區別。
+                </p>
+            </div>
+
+            <div className="grid md:grid-cols-2 gap-8 md:gap-0 relative">
+                {/* Left: The Amateur */}
+                <div className="bg-[#111] p-8 md:p-12 rounded-t-3xl md:rounded-l-3xl md:rounded-tr-none border border-white/5 md:border-r-0 relative overflow-hidden">
+                    <div className="absolute top-0 right-0 w-32 h-32 bg-red-500/5 blur-3xl rounded-full"></div>
+                    <h3 className="text-2xl font-bold text-gray-300 mb-6 flex items-center gap-3">
+                        <XCircle className="text-red-500" />
+                        一般散戶 (Gambler)
+                    </h3>
+                    <ul className="space-y-6">
+                        <li className="flex gap-4 text-gray-400">
+                            <span className="text-red-500/50 text-xl font-bold">01.</span>
+                            <span>憑新聞、感覺進場，追高殺低。</span>
+                        </li>
+                        <li className="flex gap-4 text-gray-400">
+                            <span className="text-red-500/50 text-xl font-bold">02.</span>
+                            <span>沒有止損計畫，小虧變大虧，最後死扛。</span>
+                        </li>
+                        <li className="flex gap-4 text-gray-400">
+                            <span className="text-red-500/50 text-xl font-bold">03.</span>
+                            <span>賺錢就想跑，賠錢就想凹，盈虧比極差。</span>
+                        </li>
+                    </ul>
+                    <div className="mt-8 pt-8 border-t border-white/5 text-center">
+                        <span className="text-red-500 font-bold block text-xl">長期結果：本金歸零</span>
+                    </div>
+                </div>
+
+                {/* Right: The System */}
+                <div className="bg-[#161616] p-8 md:p-12 rounded-b-3xl md:rounded-r-3xl md:rounded-bl-none border border-[#D4AF37] relative overflow-hidden shadow-[0_0_50px_rgba(212,175,55,0.1)] z-10 transform md:scale-105">
+                    <div className="absolute top-0 right-0 w-32 h-32 bg-[#D4AF37]/10 blur-3xl rounded-full"></div>
+                    <div className="absolute top-4 right-4 text-xs font-bold bg-[#D4AF37] text-black px-2 py-1 rounded">WINNER</div>
+                    <h3 className="text-2xl font-bold text-white mb-6 flex items-center gap-3">
+                        <CheckCircle2 className="text-[#D4AF37]" />
+                        系統操作 (System)
+                    </h3>
+                    <ul className="space-y-6">
+                        <li className="flex gap-4 text-gray-200">
+                            <span className="text-[#D4AF37] text-xl font-bold">01.</span>
+                            <span>Excel 計算公允價值，只在低估區間進場。</span>
+                        </li>
+                        <li className="flex gap-4 text-gray-200">
+                            <span className="text-[#D4AF37] text-xl font-bold">02.</span>
+                            <span>進場前已設定好止損與止盈，沒有模糊空間。</span>
+                        </li>
+                        <li className="flex gap-4 text-gray-200">
+                            <span className="text-[#D4AF37] text-xl font-bold">03.</span>
+                            <span>讓利潤奔跑，截斷虧損，長期大賺小賠。</span>
+                        </li>
+                    </ul>
+                    <div className="mt-8 pt-8 border-t border-white/10 text-center">
+                        <span className="text-[#D4AF37] font-bold block text-xl">長期結果：財富位階躍升</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+      </section>
+
+      {/* Pain Points Section */}
+      <section id="problem" className="py-24 bg-[#080808] relative">
+        <div className="max-w-6xl mx-auto px-6">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl md:text-5xl font-bold text-white mb-6">為什麼你看對了趨勢，<br/>卻總是<span className="text-red-500/80">拿不住利潤</span>？</h2>
+            <div className="w-24 h-1 bg-gradient-to-r from-transparent via-red-500/50 to-transparent mx-auto"></div>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-6">
+            <div className="bg-[#111] border border-white/5 p-8 rounded-2xl hover:border-red-500/30 transition-all group relative overflow-hidden">
+                <div className="absolute top-0 right-0 p-3 opacity-20 group-hover:opacity-100 transition-opacity">
+                    <Activity className="text-red-500 w-12 h-12" />
+                </div>
+                <h3 className="text-xl font-bold text-white mb-4 flex items-center gap-2">
+                    <span className="text-red-500">01.</span> 心態崩潰
+                </h3>
+                <p className="text-gray-400 leading-relaxed">
+                    一跌就慌，一漲就追。缺乏交易邏輯，讓你淪為市場的流動性提供者（韭菜）。
+                </p>
+                <div className="mt-6 h-1 w-full bg-white/5 rounded overflow-hidden">
+                    <div className="h-full bg-red-900 w-2/3"></div>
+                </div>
+            </div>
+
+            <div className="bg-[#111] border border-white/5 p-8 rounded-2xl hover:border-[#D4AF37]/30 transition-all group relative overflow-hidden">
+                <div className="absolute top-0 right-0 p-3 opacity-20 group-hover:opacity-100 transition-opacity">
+                    <Clock className="text-[#D4AF37] w-12 h-12" />
+                </div>
+                <h3 className="text-xl font-bold text-white mb-4 flex items-center gap-2">
+                    <span className="text-[#D4AF37]">02.</span> 太早下車
+                </h3>
+                <p className="text-gray-400 leading-relaxed">
+                    明明買在低點，卻在起漲前被洗出場？因為你沒有「公允價值」的判斷標準。
+                </p>
+                <div className="mt-6 h-1 w-full bg-white/5 rounded overflow-hidden">
+                    <div className="h-full bg-[#D4AF37] w-1/4"></div>
+                </div>
+            </div>
+
+            <div className="bg-[#111] border border-white/5 p-8 rounded-2xl hover:border-gray-500/30 transition-all group relative overflow-hidden">
+                <div className="absolute top-0 right-0 p-3 opacity-20 group-hover:opacity-100 transition-opacity">
+                    <Database className="text-gray-400 w-12 h-12" />
+                </div>
+                <h3 className="text-xl font-bold text-white mb-4 flex items-center gap-2">
+                    <span className="text-gray-500">03.</span> 無效囤積
+                </h3>
+                <p className="text-gray-400 leading-relaxed">
+                    買了一堆實體銀幣，卻不知道何時變現？只進不出不是投資，是收藏。
+                </p>
+                <div className="mt-6 h-1 w-full bg-white/5 rounded overflow-hidden">
+                    <div className="h-full bg-gray-600 w-full"></div>
+                </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Why Now? */}
+      <section id="whynow" className="py-24 bg-[#050505] border-y border-white/5 relative overflow-hidden">
+        {/* Background Graphic */}
+        <div className="absolute right-0 top-0 w-1/2 h-full bg-gradient-to-l from-[#D4AF37]/5 to-transparent pointer-events-none"></div>
+        
+        <div className="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+            <div>
+                <div className="inline-flex items-center gap-2 text-[#D4AF37] font-bold mb-4">
+                    <AlertTriangle size={20} />
+                    <span>MARKET ALERT</span>
+                </div>
+                <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">
+                    為什麼必須是 <span className="text-[#D4AF37] border-b-4 border-[#D4AF37]">2026</span>？
+                </h2>
+                <div className="space-y-6 text-gray-400 text-lg leading-relaxed">
+                    <p>
+                        歷史不會重演，但總是押韻。
+                        <span className="text-white font-bold"> 原物料超級週期 (Commodity Supercycle) </span> 
+                        平均每 10-15 年出現一次，而我們正處於新一輪週期的起點。
+                    </p>
+                    <p>
+                        隨著全球去美元化加速、央行瘋狂囤金，以及通膨黏著度提升，黃金已不僅是避險資產，而是
+                        <span className="text-[#00FF88] font-bold"> 財富重分配的工具</span>。
+                    </p>
+                    <div className="bg-[#111] border-l-4 border-red-500 p-4 rounded-r-lg">
+                        <p className="text-sm text-gray-300">
+                            <span className="text-red-500 font-bold">警告：</span>
+                            錯過 2024-2026 這波主升段，你可能需要再等 10 年才能遇到如此明確的財富轉移機會。
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div className="relative">
+                {/* Visual: Cycle Graph */}
+                <div className="bg-[#0A0A0A] border border-white/10 rounded-2xl p-8 relative shadow-2xl">
+                    <div className="flex justify-between items-center mb-8">
+                        <h3 className="text-xl font-bold text-white flex items-center gap-2">
+                            <History className="text-gray-500" />
+                            黃金週期模型
+                        </h3>
+                        <div className="text-xs font-mono text-gray-500">SOURCE: MACRO_V1</div>
+                    </div>
+                    
+                    {/* CSS Chart */}
+                    <div className="h-64 relative flex items-end">
+                        {/* The Line */}
+                        <svg className="absolute inset-0 w-full h-full overflow-visible" preserveAspectRatio="none">
+                            <path d="M0,200 C50,180 100,220 150,150 C200,80 250,120 300,50" 
+                                fill="none" 
+                                stroke="url(#goldGradient)" 
+                                strokeWidth="3" 
+                                className="drop-shadow-[0_0_10px_rgba(212,175,55,0.5)]"
+                            />
+                            <defs>
+                                <linearGradient id="goldGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" stopColor="#444" />
+                                    <stop offset="50%" stopColor="#D4AF37" />
+                                    <stop offset="100%" stopColor="#00FF88" />
+                                </linearGradient>
+                            </defs>
+                            
+                            {/* Current Point */}
+                            <circle cx="220" cy="90" r="6" fill="#00FF88" className="animate-pulse" />
+                        </svg>
+                        
+                        {/* Annotations */}
+                        <div className="absolute top-[30%] left-[55%] -translate-y-1/2 translate-x-4">
+                            <div className="bg-[#00FF88]/10 border border-[#00FF88] text-[#00FF88] px-3 py-1 rounded text-xs font-bold whitespace-nowrap">
+                                WE ARE HERE
+                            </div>
+                            <div className="w-[1px] h-8 bg-[#00FF88] absolute -left-4 top-1/2 -translate-y-1/2 rotate-90"></div>
+                        </div>
+
+                        {/* Labels */}
+                        <div className="w-full flex justify-between text-xs text-gray-600 font-mono mt-4 pt-4 border-t border-white/5">
+                            <span>2015</span>
+                            <span>2018</span>
+                            <span>2020</span>
+                            <span className="text-white font-bold">2024</span>
+                            <span className="text-[#D4AF37] font-bold">2026 (Peak)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+      </section>
+
+      {/* Solution Section */}
+      <section id="solution" className="py-24 px-6 bg-[#050505]">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-20">
+             <div className="inline-block px-4 py-1 rounded-full border border-[#D4AF37]/30 text-[#D4AF37] text-sm mb-4">THE SOLUTION</div>
+             <h2 className="text-4xl md:text-6xl font-bold text-white">
+                三維鎖利模型
+             </h2>
+          </div>
+
+          <div className="grid lg:grid-cols-3 gap-8">
+            <div className="relative bg-[#0A0A0A] border border-white/5 rounded-xl p-1 overflow-hidden group">
+                <div className="h-full bg-[#111] rounded-lg p-8 relative z-10">
+                    <div className="w-16 h-16 bg-[#1A1A1A] rounded-full flex items-center justify-center mb-6 group-hover:bg-[#D4AF37]/10 transition-colors">
+                        <Compass className="w-8 h-8 text-[#D4AF37]" />
+                    </div>
+                    <h3 className="text-2xl font-bold text-white mb-2">週期定位</h3>
+                    <div className="text-xs text-[#D4AF37] uppercase tracking-widest mb-4">Macro Cycle</div>
+                    <p className="text-gray-400">判斷目前是「吸籌期」還是「派發期」，不再盲目進場。看懂大戶的腳本，跟著聰明錢走。</p>
+                </div>
+            </div>
+
+            <div className="relative bg-gradient-to-b from-[#00FF88]/20 to-[#0A0A0A] rounded-xl p-[1px] group transform md:-translate-y-6 shadow-[0_0_50px_rgba(0,255,136,0.05)]">
+                <div className="h-full bg-[#0d0d0d] rounded-lg p-8 relative z-10">
+                    <div className="absolute top-4 right-4 animate-pulse">
+                        <div className="w-2 h-2 bg-[#00FF88] rounded-full shadow-[0_0_10px_#00FF88]"></div>
+                    </div>
+                    <div className="w-16 h-16 bg-[#00FF88]/10 rounded-full flex items-center justify-center mb-6">
+                        <Cpu className="w-8 h-8 text-[#00FF88]" />
+                    </div>
+                    <h3 className="text-2xl font-bold text-white mb-2">Excel 決策腦</h3>
+                    <div className="text-xs text-[#00FF88] uppercase tracking-widest mb-4">AI-Driven Logic</div>
+                    <p className="text-gray-400 mb-6">獨家交付我的 Excel 計算表。輸入數據，自動算出建議進出場區間。</p>
+                    
+                    <div className="bg-[#000] border border-[#00FF88]/20 rounded p-3 font-mono text-xs text-[#00FF88]/80">
+                        <div className="flex justify-between border-b border-[#00FF88]/10 pb-2 mb-2">
+                            <span>INPUT: CPI_Data</span>
+                            <span>PROCESSING...</span>
+                        </div>
+                        <div className="flex justify-between text-white">
+                            <span>Target Buy:</span>
+                            <span className="font-bold">$2,350</span>
+                        </div>
+                        <div className="flex justify-between text-white">
+                            <span>Stop Loss:</span>
+                            <span className="font-bold">$2,310</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div className="relative bg-[#0A0A0A] border border-white/5 rounded-xl p-1 overflow-hidden group">
+                <div className="h-full bg-[#111] rounded-lg p-8 relative z-10">
+                    <div className="w-16 h-16 bg-[#1A1A1A] rounded-full flex items-center justify-center mb-6 group-hover:bg-white/10 transition-colors">
+                        <CheckSquare className="w-8 h-8 text-white" />
+                    </div>
+                    <h3 className="text-2xl font-bold text-white mb-2">鋼鐵執行力</h3>
+                    <div className="text-xs text-gray-500 uppercase tracking-widest mb-4">Execution SOP</div>
+                    <p className="text-gray-400">SOP 進出場清單。屏除人性弱點，像機器人一樣執行交易。這是一套沒有情緒的賺錢機器。</p>
+                </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Who is this for? */}
+      <section className="py-24 bg-[#080808] border-t border-white/5">
+        <div className="max-w-7xl mx-auto px-6">
+            <h2 className="text-3xl md:text-5xl font-bold text-center text-white mb-16">誰需要這套系統？</h2>
+            <div className="grid md:grid-cols-3 gap-8">
+                <div className="bg-[#111] p-8 rounded-xl border border-white/5 flex flex-col items-center text-center hover:bg-[#151515] transition-colors">
+                    <div className="w-16 h-16 bg-red-500/10 rounded-full flex items-center justify-center mb-6 text-red-500">
+                        <Target className="w-8 h-8" />
+                    </div>
+                    <h3 className="text-xl font-bold text-white mb-3">投資迷途的新手</h3>
+                    <p className="text-gray-400 text-sm">想投資黃金抗通膨，但不知道現在價格是高是低，不敢下手，或一買就套牢的人。</p>
+                </div>
+                <div className="bg-[#111] p-8 rounded-xl border border-[#D4AF37]/20 flex flex-col items-center text-center hover:bg-[#151515] transition-colors relative">
+                    <div className="absolute -top-4 px-4 py-1 bg-[#D4AF37] text-black text-xs font-bold rounded-full">最強烈建議</div>
+                    <div className="w-16 h-16 bg-[#D4AF37]/10 rounded-full flex items-center justify-center mb-6 text-[#D4AF37]">
+                        <BarChart3 className="w-8 h-8" />
+                    </div>
+                    <h3 className="text-xl font-bold text-white mb-3">卡關的交易者</h3>
+                    <p className="text-gray-400 text-sm">學過技術分析，但勝率不穩定，時賺時賠，缺乏一套「機械化」進出場標準的人。</p>
+                </div>
+                <div className="bg-[#111] p-8 rounded-xl border border-white/5 flex flex-col items-center text-center hover:bg-[#151515] transition-colors">
+                    <div className="w-16 h-16 bg-blue-500/10 rounded-full flex items-center justify-center mb-6 text-blue-500">
+                        <ShieldCheck className="w-8 h-8" />
+                    </div>
+                    <h3 className="text-xl font-bold text-white mb-3">穩健資產配置者</h3>
+                    <p className="text-gray-400 text-sm">不追求一夜暴富，但希望在 2026 危機前，為資產加上一道保險，尋求年化 15-20% 穩健增長的人。</p>
+                </div>
+            </div>
+        </div>
+      </section>
+
+      {/* Curriculum */}
+      <section id="curriculum" className="py-24 bg-[#050505] border-t border-white/5">
+         <div className="max-w-5xl mx-auto px-6">
+            <div className="text-center mb-16">
+                <h2 className="text-3xl md:text-5xl font-bold text-white mb-6">您將獲得的完整交付內容</h2>
+                <p className="text-gray-400">不講廢話理論，只教能變現的實戰技術。</p>
+            </div>
+
+            <div className="space-y-6">
+                {/* Chapter 1 */}
+                <div className="bg-[#111] border border-white/5 rounded-xl p-6 md:p-8 hover:border-[#D4AF37]/30 transition-colors">
+                    <div className="flex flex-col md:flex-row gap-6 items-start md:items-center">
+                        <div className="w-12 h-12 bg-white/5 rounded-lg flex items-center justify-center shrink-0 text-white font-bold text-xl">01</div>
+                        <div className="flex-1">
+                            <h3 className="text-xl font-bold text-white mb-2">宏觀週期定位：看懂大趨勢</h3>
+                            <p className="text-gray-400 text-sm">如何解讀聯準會政策、通膨數據 (CPI/PCE) 與黃金價格的連動關係。教你判斷現在是「牛市初期」還是「魚尾行情」。</p>
+                        </div>
+                        <div className="px-3 py-1 bg-blue-500/10 text-blue-400 text-xs rounded border border-blue-500/20">理論核心</div>
+                    </div>
+                </div>
+
+                {/* Chapter 2 */}
+                <div className="bg-[#111] border border-white/5 rounded-xl p-6 md:p-8 hover:border-[#D4AF37]/30 transition-colors">
+                    <div className="flex flex-col md:flex-row gap-6 items-start md:items-center">
+                        <div className="w-12 h-12 bg-[#D4AF37]/20 rounded-lg flex items-center justify-center shrink-0 text-[#D4AF37] font-bold text-xl">02</div>
+                        <div className="flex-1">
+                            <h3 className="text-xl font-bold text-white mb-2">Excel 估值模型實操 (The System)</h3>
+                            <p className="text-gray-400 text-sm">本課程最核心的價值。手把手教你使用我開發的 Excel 表格，輸入數據，自動計算出「黃金/白銀」的合理買入價與目標賣出價。</p>
+                        </div>
+                        <div className="px-3 py-1 bg-[#D4AF37]/10 text-[#D4AF37] text-xs rounded border border-[#D4AF37]/20">工具交付</div>
+                    </div>
+                </div>
+
+                {/* Chapter 3 */}
+                <div className="bg-[#111] border border-white/5 rounded-xl p-6 md:p-8 hover:border-[#D4AF37]/30 transition-colors">
+                    <div className="flex flex-col md:flex-row gap-6 items-start md:items-center">
+                        <div className="w-12 h-12 bg-white/5 rounded-lg flex items-center justify-center shrink-0 text-white font-bold text-xl">03</div>
+                        <div className="flex-1">
+                            <h3 className="text-xl font-bold text-white mb-2">資金控管與進出場 SOP</h3>
+                            <p className="text-gray-400 text-sm">知道買點還不夠，你得知道「買多少」。如何分配倉位？分批進場的節奏怎麼抓？設定止損的鐵律是什麼？</p>
+                        </div>
+                        <div className="px-3 py-1 bg-green-500/10 text-green-400 text-xs rounded border border-green-500/20">實戰執行</div>
+                    </div>
+                </div>
+
+                 {/* Chapter 4 */}
+                 <div className="bg-[#111] border border-white/5 rounded-xl p-6 md:p-8 hover:border-[#D4AF37]/30 transition-colors">
+                    <div className="flex flex-col md:flex-row gap-6 items-start md:items-center">
+                        <div className="w-12 h-12 bg-white/5 rounded-lg flex items-center justify-center shrink-0 text-white font-bold text-xl">04</div>
+                        <div className="flex-1">
+                            <h3 className="text-xl font-bold text-white mb-2">Bonus: 實體金銀與 ETF 避坑指南</h3>
+                            <p className="text-gray-400 text-sm">不想做合約？沒問題。教你如何買實體黃金不被坑溢價，以及挑選流動性最好的 ETF 代號。</p>
+                        </div>
+                        <div className="px-3 py-1 bg-purple-500/10 text-purple-400 text-xs rounded border border-purple-500/20">新手特典</div>
+                    </div>
+                </div>
+            </div>
+         </div>
+      </section>
+
+      {/* UPDATED SECTION: About The Team (分析團隊) */}
+      <section id="team" className="py-24 bg-[#080808] border-t border-white/5">
+        <div className="max-w-6xl mx-auto px-6">
+            <div className="bg-[#111] rounded-2xl border border-white/5 p-8 md:p-12 relative overflow-hidden">
+                <div className="absolute top-0 right-0 w-64 h-64 bg-[#D4AF37]/5 rounded-full blur-3xl"></div>
+                
+                <div className="relative z-10">
+                    <div className="text-center mb-16">
+                         <div className="inline-flex items-center gap-2 text-[#D4AF37] mb-4">
+                             <Users size={20} />
+                             <span className="font-bold tracking-widest text-sm uppercase">Expert Team</span>
+                         </div>
+                         <h3 className="text-3xl font-bold text-white mb-6">這不是一個人的戰爭<br/>而是<span className="text-[#D4AF37]">資深實戰派</span>的集體智慧</h3>
+                         <p className="text-gray-400 max-w-2xl mx-auto leading-relaxed">
+                            單打獨鬥的時代已經結束。這套系統由三位在 YouTube 財經圈深受信任的專家共同監製，將「宏觀趨勢」、「技術分析」與「實體市場」完美結合。
+                         </p>
+                    </div>
+
+                    {/* Team Members Grid - Updated with Floating Animation and New Personas */}
+                    <div className="grid md:grid-cols-3 gap-8">
+                        {/* Member 1: Macro Analyst */}
+                        <div className="group text-center">
+                            <div className="w-32 h-32 mx-auto rounded-full bg-[#1A1A1A] border-2 border-[#D4AF37]/30 flex items-center justify-center mb-6 overflow-hidden relative group-hover:border-[#D4AF37] transition-all shadow-[0_0_20px_rgba(0,0,0,0.5)] animate-float">
+                                {/* IMAGE PLACEHOLDER: Replace this div with <img> */}
+                                <Mic className="w-14 h-14 text-gray-600 group-hover:text-[#D4AF37] transition-colors" />
+                                <div className="absolute inset-0 bg-[#D4AF37]/10 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                            </div>
+                            <h4 className="text-xl font-bold text-white mb-1">資深總經分析師</h4>
+                            <div className="text-[#D4AF37] text-xs font-mono uppercase mb-3 flex items-center justify-center gap-1">
+                                <Youtube size={12} /> Market Veteran
+                            </div>
+                            <p className="text-gray-500 text-sm leading-relaxed px-4">
+                                專精聯準會動向與貨幣政策，YouTube 頻道累積觀看破百萬。負責為系統定調「大趨勢」，確保我們不逆勢而為。
+                            </p>
+                        </div>
+
+                        {/* Member 2: Technical Analyst */}
+                        <div className="group text-center">
+                            <div className="w-32 h-32 mx-auto rounded-full bg-[#1A1A1A] border-2 border-[#00FF88]/30 flex items-center justify-center mb-6 overflow-hidden relative group-hover:border-[#00FF88] transition-all shadow-[0_0_20px_rgba(0,0,0,0.5)] animate-float-delay-1">
+                                {/* IMAGE PLACEHOLDER: Replace this div with <img> */}
+                                <BarChart3 className="w-14 h-14 text-gray-600 group-hover:text-[#00FF88] transition-colors" />
+                                <div className="absolute inset-0 bg-[#00FF88]/10 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                            </div>
+                            <h4 className="text-xl font-bold text-white mb-1">黃金技術流大師</h4>
+                            <div className="text-[#00FF88] text-xs font-mono uppercase mb-3 flex items-center justify-center gap-1">
+                                <Activity size={12} /> Chart Master
+                            </div>
+                            <p className="text-gray-500 text-sm leading-relaxed px-4">
+                                專攻 K 線型態與量價結構，擅長抓出「魚身」起漲點。負責將抽象的進出場邏輯，轉化為 Excel 裡的精確數字。
+                            </p>
+                        </div>
+
+                        {/* Member 3: Physical Gold Expert */}
+                        <div className="group text-center">
+                            <div className="w-32 h-32 mx-auto rounded-full bg-[#1A1A1A] border-2 border-red-500/30 flex items-center justify-center mb-6 overflow-hidden relative group-hover:border-red-500 transition-all shadow-[0_0_20px_rgba(0,0,0,0.5)] animate-float-delay-2">
+                                {/* IMAGE PLACEHOLDER: Replace this div with <img> */}
+                                <Coins className="w-14 h-14 text-gray-600 group-hover:text-red-500 transition-colors" />
+                                <div className="absolute inset-0 bg-red-500/10 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                            </div>
+                            <h4 className="text-xl font-bold text-white mb-1">實體貴金屬專家</h4>
+                            <div className="text-red-500 text-xs font-mono uppercase mb-3 flex items-center justify-center gap-1">
+                                <ShieldCheck size={12} /> Precious Metals
+                            </div>
+                            <p className="text-gray-500 text-sm leading-relaxed px-4">
+                                銀樓二代出身，擁有 15 年實體買賣經驗。負責避坑指南，教你如何買到溢價最低的實體金銀，不被話術欺騙。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+      </section>
+
+      {/* MODIFIED SECTION: Lifetime Update Promise */}
+      <section className="py-16 bg-[#050505]">
+          <div className="max-w-3xl mx-auto px-6">
+              <div className="border border-[#D4AF37] bg-[#D4AF37]/5 rounded-xl p-8 flex flex-col md:flex-row items-center gap-6 text-center md:text-left">
+                  <div className="shrink-0">
+                      <ShieldCheck className="w-20 h-20 text-[#D4AF37]" />
+                  </div>
+                  <div>
+                      <h3 className="text-2xl font-bold text-white mb-2">終身版本更新承諾</h3>
+                      <p className="text-gray-400 text-sm leading-relaxed">
+                          本產品包含可下載之 Excel 核心算力代碼，屬於數位智慧財產，<span className="text-white font-bold underline decoration-[#D4AF37]">一旦售出概不退款</span>。
+                          但我們承諾：您將享有 2026 年前的所有模型參數修正與版本升級權限，確保您的系統始終能適應市場變化。
+                      </p>
+                  </div>
+              </div>
+          </div>
+      </section>
+
+      {/* FAQ Section */}
+      <section id="faq" className="py-24 px-6 bg-[#050505] border-t border-white/5">
+        <div className="max-w-4xl mx-auto">
+            <div className="text-center mb-16">
+                <h2 className="text-3xl font-bold text-white mb-4">常見問題解答</h2>
+                <p className="text-gray-400">關於特訓營與系統的所有疑問，都在這裡。</p>
+            </div>
+
+            <div className="space-y-4">
+                {[
+                    {
+                        q: "我是投資新手，這套系統會不會太難操作？",
+                        a: "完全不會。核心價值在於 Excel 決策表，您只需要輸入每個月公佈的公開數據（如 CPI、利率），表格會自動顯示建議。我們將複雜的數學模型封裝在後台，您看到的是簡單的紅綠燈指引。"
+                    },
+                    {
+                        q: "需要很多資金才能開始投資貴金屬嗎？",
+                        a: "不需要。黃金與白銀有許多投資管道（如存摺、ETF、實體），即使是小資族也能參與。課程中會詳細分析不同資金規模適合的配置方式。"
+                    },
+                    {
+                        q: "這套系統可以用在加密貨幣或股票嗎？",
+                        a: "這套「週期與估值」的底層邏輯是通用的，但在本課程中，我們針對黃金/白銀的波動特性進行了參數優化。若要應用於其他資產，您需要自行調整部分參數。"
+                    },
+                    {
+                        q: "購買後可以觀看多久？",
+                        a: "終身權限。您可以無限次重複觀看所有教學影片，並且享有未來一年的 Excel 表格版本更新服務。"
+                    }
+                ].map((item, i) => (
+                    <div key={i} className="border border-white/5 rounded-lg bg-[#0A0A0A] overflow-hidden">
+                        <button 
+                            className="w-full flex justify-between items-center p-6 text-left hover:bg-white/5 transition-colors"
+                            onClick={() => toggleFaq(i)}
+                        >
+                            <span className="font-medium text-white">{item.q}</span>
+                            {openFaq === i ? <Minus className="text-[#D4AF37]" /> : <Plus className="text-gray-500" />}
+                        </button>
+                        {openFaq === i && (
+                            <div className="px-6 pb-6 text-gray-400 leading-relaxed border-t border-white/5 pt-4">
+                                {item.a}
+                            </div>
+                        )}
+                    </div>
+                ))}
+            </div>
+        </div>
+      </section>
+
+      {/* Offer / Pricing Section */}
+      <section className="py-24 px-6 relative overflow-hidden">
+        {/* Ambient Gold Glow */}
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-[#D4AF37] opacity-[0.05] blur-[150px] rounded-full pointer-events-none"></div>
+
+        <div className="max-w-4xl mx-auto text-center relative z-10">
+            <h2 className="text-4xl md:text-5xl font-bold text-white mb-12">
+                立即啟動你的<br/>
+                <span className="text-[#D4AF37]">2026 全週期獲利系統</span>
+            </h2>
+
+            <div className="bg-[#0a0a0a]/80 backdrop-blur-xl border border-[#D4AF37]/30 rounded-3xl p-8 md:p-12 shadow-[0_0_50px_rgba(0,0,0,0.5)]">
+                
+                {/* The Product Stack Placeholder - Replace with your Canva Image */}
+                <div className="mb-10 relative h-64 md:h-80 w-full bg-gradient-to-b from-[#111] to-[#050505] rounded-xl border border-white/5 flex items-center justify-center overflow-hidden group">
+                    <div className="absolute inset-0 flex items-center justify-center">
+                         <div className="text-center opacity-30 group-hover:opacity-50 transition-opacity">
+                             <div className="text-6xl mb-2">📦</div>
+                             <div className="text-sm font-mono text-[#D4AF37]">PLACE PRODUCT STACK IMAGE HERE</div>
+                             <div className="text-xs text-gray-500 mt-2">iPad + Laptop (Excel) + PDF Guide</div>
+                         </div>
+                    </div>
+                    {/* Simulated Glow */}
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#D4AF37]/10 to-transparent"></div>
+                </div>
+
+                {/* Feature List */}
+                <div className="grid md:grid-cols-2 gap-y-4 gap-x-8 text-left mb-10">
+                    <div className="flex items-start gap-3">
+                        <CheckSquare className="text-[#00FF88] w-5 h-5 mt-0.5 shrink-0" />
+                        <span className="text-gray-300"><b>核心實戰影音課程 (2小時)</b>：從宏觀到微觀的完整拆解</span>
+                    </div>
+                    <div className="flex items-start gap-3">
+                        <CheckSquare className="text-[#00FF88] w-5 h-5 mt-0.5 shrink-0" />
+                        <span className="text-gray-300"><b>[獨家] 估值 Excel 神算表</b>：填數字，給答案，不需要複雜計算</span>
+                    </div>
+                    <div className="flex items-start gap-3">
+                        <CheckSquare className="text-[#00FF88] w-5 h-5 mt-0.5 shrink-0" />
+                        <span className="text-gray-300"><b>[特典] 實體金銀購買避坑指南</b>：新手必備</span>
+                    </div>
+                    <div className="flex items-start gap-3">
+                        <CheckSquare className="text-[#00FF88] w-5 h-5 mt-0.5 shrink-0" />
+                        <span className="text-gray-300">永久觀看權限 + 未來一年版本更新</span>
+                    </div>
+                </div>
+
+                {/* CTA */}
+                <button className="w-full md:w-auto px-12 py-5 bg-gradient-to-r from-[#D4AF37] to-[#B59020] text-black font-bold text-xl rounded-lg hover:shadow-[0_0_30px_rgba(212,175,55,0.5)] hover:scale-105 transition-all transform">
+                    取得系統訪問權限｜限時優惠
+                </button>
+                <p className="mt-4 text-sm text-gray-500">
+                    🔒 30天滿意保證 · SSL 加密支付
+                </p>
+            </div>
+        </div>
+      </section>
+
+      {/* UPDATED FOOTER with Compliance Text */}
+      <footer className="py-12 bg-black text-center text-gray-600 border-t border-white/5">
+        <div className="max-w-4xl mx-auto px-6 space-y-6">
+            
+            {/* Disclaimer Text Block */}
+            <div className="text-[10px] md:text-xs leading-relaxed text-gray-700 space-y-4 text-justify">
+                <p className="border-b border-gray-800 pb-4">
+                    此網站不是 Facebook 網站或 Facebook Inc. 的一部分。此外，此網站未經 Facebook 以任何方式認可。FACEBOOK 是 FACEBOOK, Inc. 的商標。
+                </p>
+                
+                <h4 className="font-bold text-gray-600 text-center">免責聲明</h4>
+                <p>
+                    本課程/產品所提供的任何內容（包括但不限於文字、影片、數據模型、Excel 表格）僅作為教學與資訊分享用途，並非投資建議。它並沒有考慮您的個人需要、投資目標及特定財政狀況。因此課程內容只供參考，並不構成據以所作任何行動的要約、邀請、建議或招攬。
+                </p>
+                <p>
+                    投資涉及風險，黃金、白銀及相關衍生品價格可能劇烈波動。過往之歷史數據或模擬回測結果不代表未來之績效表現。您在做出任何投資或購買任何產品的決定前，應自行查閱相關產品的資料，並自行承擔所有風險。本單位不會對內容之準確性、完整性、適時性、精確性作出任何聲明或保證，且不負上或承擔任何向任何人士或投資者作出建議的責任，亦不會就任何因為或就關於使用或倚靠課程內容而引起之直接、間接或後果性損失承擔任何責任。
+                </p>
+                <p>
+                    如有任何疑問，請通過官方信箱與我們聯繫。
+                </p>
+            </div>
+
+            <div className="pt-6">
+                <p className="text-sm">&copy; 2026 黃金財富特訓營. All rights reserved.</p>
+            </div>
+        </div>
+      </footer>
+    </div>
+  );
+};
+
+export default LandingPage;
