@@ -55,8 +55,7 @@
         <div class="absolute bottom-[10%] right-[-5%] w-[600px] h-[600px] bg-[#00FF88] opacity-[0.02] blur-[150px] rounded-full"></div>
     </div>
 
-    <!-- 導航欄 (這裡就是頁首！) -->
-    <!-- [修正] 加上 bg-black/50 確保在任何背景下都看得到，md:flex 讓平板也能看到選單 -->
+    <!-- 導航欄 (頁首) -->
     <nav id="navbar" class="fixed top-0 left-0 w-full z-50 transition-all duration-300 py-4 bg-black/50 backdrop-blur-md border-b border-white/10">
         <div class="max-w-[1400px] mx-auto px-6 flex justify-between items-center">
             <!-- Logo -->
@@ -70,7 +69,7 @@
                 </div>
             </div>
 
-            <!-- 電腦版選單 (改為 md:flex，讓平板以上都顯示) -->
+            <!-- 電腦版選單 -->
             <div class="hidden lg:flex items-center gap-6 text-sm font-medium text-gray-400">
                 <a href="#comparison" class="hover:text-[#D4AF37] transition-colors">系統優勢</a>
                 <a href="#problem" class="hover:text-[#D4AF37] transition-colors">市場痛點</a>
@@ -81,8 +80,8 @@
                 <a href="#faq" class="hover:text-[#D4AF37] transition-colors">常見問題</a>
             </div>
 
-            <!-- CTA 按鈕 (電腦版) -->
-            <a href="#https://buy.stripe.com/28E6oHcpD1pnggb1X967S0i" target="_blank" class="hidden lg:block px-6 py-2 bg-gradient-to-r from-[#D4AF37] to-[#B59020] text-black font-bold text-sm rounded hover:shadow-[0_0_20px_rgba(212,175,55,0.4)] transition-all shrink-0">
+            <!-- CTA 按鈕 (電腦版) - [已修復連結] -->
+            <a href="https://buy.stripe.com/28E6oHcpD1pnggb1X967S0i" target="_blank" class="hidden lg:block px-6 py-2 bg-gradient-to-r from-[#D4AF37] to-[#B59020] text-black font-bold text-sm rounded hover:shadow-[0_0_20px_rgba(212,175,55,0.4)] transition-all shrink-0">
                 立即加入
             </a>
             
@@ -101,7 +100,7 @@
              <a href="#curriculum" class="mobile-link text-gray-300 py-2 border-b border-white/5">課程大綱</a>
              <a href="#team" class="mobile-link text-gray-300 py-2 border-b border-white/5">分析團隊</a>
              <a href="#faq" class="mobile-link text-gray-300 py-2 border-b border-white/5">常見問題</a>
-             <!-- CTA 按鈕 (手機版) -->
+             <!-- CTA 按鈕 (手機版) - [已修復連結] -->
              <a href="https://buy.stripe.com/28E6oHcpD1pnggb1X967S0i" target="_blank" class="block w-full text-center py-4 bg-[#D4AF37] text-black font-bold rounded mt-4">立即加入</a>
         </div>
     </nav>
@@ -122,13 +121,13 @@
                     這是一套讓你終身受用的貴金屬決策工具。在 2026 通膨巨浪來襲前，鎖定你的財富增值位階。
                 </p>
                 <div class="flex flex-col sm:flex-row gap-4 pt-4">
-                    <!-- CTA 按鈕 (首屏) -->
+                    <!-- CTA 按鈕 (首屏) - [已修復連結] -->
                     <a href="https://buy.stripe.com/28E6oHcpD1pnggb1X967S0i" target="_blank" class="px-8 py-4 bg-white text-black font-bold text-lg rounded hover:bg-gray-100 transition-all flex items-center justify-center gap-2 group shadow-[0_0_20px_rgba(255,255,255,0.1)]">
                         啟動獲利系統
                         <i data-lucide="arrow-right" class="w-5 h-5 group-hover:translate-x-1 transition-transform"></i>
                     </a>
                     
-                    <!-- [修改 1] 觀看實戰演示按鈕 -> 現在可以貼連結了 -->
+                    <!-- 觀看實戰演示按鈕 - [已修復連結] -->
                     <a href="https://youtu.be/Rk9Nr-3ieAE" target="_blank" class="px-8 py-4 border border-white/20 text-white font-medium text-lg rounded hover:bg-white/5 transition-all backdrop-blur-sm flex items-center justify-center gap-2">
                         <i data-lucide="play-circle" class="w-5 h-5"></i>
                         觀看實戰演示
@@ -136,18 +135,16 @@
                 </div>
             </div>
 
-            <!-- [修改 2] 右側視覺區：換成真正的 YouTube 播放器 -->
+            <!-- [已修復] 右側視覺區：換成真正的 YouTube 播放器 -->
             <div class="relative group">
                 <div class="absolute inset-0 bg-gradient-to-tr from-[#D4AF37]/20 to-[#00FF88]/20 rounded-2xl blur-2xl opacity-50 group-hover:opacity-70 transition-opacity duration-700"></div>
                 
                 <div class="relative aspect-video bg-[#000] border border-white/10 rounded-2xl shadow-2xl overflow-hidden">
-                    <!-- YouTube Iframe -->
-                    <!-- 請把 src 後面的網址換成您想要在首頁直接播放的影片 -->
-                    <!-- 注意：YouTube 網址格式必須是 https://www.youtube.com/embed/影片ID -->
+                    <!-- 已將網址修正為 embed 格式，保證可以播放 -->
                     <iframe 
                         width="100%" 
                         height="100%" 
-                        src="https://www.youtube.com/watch?v=Rk9Nr-3ieAE" 
+                        src="https://www.youtube.com/embed/i1p8kPYQSLM" 
                         title="YouTube video player" 
                         frameborder="0" 
                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
@@ -595,10 +592,10 @@
         </div>
       </section>
 
-      <!-- [修改 3] 終身版本更新承諾 (改回程式碼版，不用圖片，保證秀得出來) -->
+      <!-- [修改] 終身版本更新承諾 (改回程式碼版，不用圖片，保證秀得出來) -->
       <section class="py-16 bg-[#050505]">
           <div class="max-w-3xl mx-auto px-6">
-              <div class="border border-[#D4AF37] bg-[#D4AF37]/5 rounded-xl p-8 flex flex-col md:flex-row items-center gap-6 text-center md:text-left">
+              <div class="border border-[#D4AF37] bg-[#D4AF37]/10 rounded-xl p-8 flex flex-col md:flex-row items-center gap-6 text-center md:text-left">
                   <div class="shrink-0">
                       <i data-lucide="shield-check" class="w-20 h-20 text-[#D4AF37]"></i>
                   </div>
@@ -710,7 +707,7 @@
                     </div>
                 </div>
 
-                <!-- CTA 按鈕 (底部購買區) -->
+                <!-- CTA 按鈕 (底部購買區) - [已修復連結] -->
                 <a href="https://buy.stripe.com/28E6oHcpD1pnggb1X967S0i" target="_blank" class="block w-full md:inline-block md:w-auto px-12 py-5 bg-gradient-to-r from-[#D4AF37] to-[#B59020] text-black font-bold text-xl rounded-lg hover:shadow-[0_0_30px_rgba(212,175,55,0.5)] hover:scale-105 transition-all transform text-center">
                     取得系統訪問權限｜限時優惠
                 </a>
